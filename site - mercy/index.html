@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercy’s Repair – Tarifs</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,sans-serif;background:#06302f;color:#fff}
+header,footer{text-align:center;padding:36px 16px}
+h1{margin:0;color:#ffd35c;font-size:2.4rem;animation:entree 1s both}
+main{max-width:600px;margin:auto;padding:0 16px}
+section{background:#fff;color:#06302f;border-radius:18px;padding:8px 18px;margin-bottom:22px;border-top:8px solid #38c6b4;opacity:0;transform:translateY(40px);transition:.7s}
+section.visible{opacity:1;transform:none}
+h2{color:#0f7b6c;font-size:1.2rem}
+.ligne{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dcebe7}
+b{color:#c92f3a;white-space:nowrap}
+a{display:inline-block;background:#38c6b4;color:#042423;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;animation:pulse 1.6s infinite}
+@keyframes entree{from{opacity:0;transform:translateY(-30px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Mercy’s Repair</h1>
+<p>Votre solution mobile à domicile · Yaoundé · 24h/24</p>
+</header>
+<main id="tarifs"></main>
+<footer>
+<a href="https://wa.me/237686176354">WhatsApp : +237 686 176 354</a>
+</footer>
+<script>
+// Modifie les prix ici (en milliers de francs)
+const prix = {
+"Écrans compatibles":"XR / 11:15;11 Pro:20;11 Pro Max / 12 / 12 Pro:30;12 Pro Max / 13:40;13 Pro / 14:45;13 Pro Max / 14 Plus / 15:55;14 Pro / 15 Pro:60;14 Pro Max / 15 Plus / 16:70;15 Pro Max / 16 Plus:80;16 Pro Max:100",
+"Écrans d’origine":"11 Pro / 11 Pro Max / 12 / 12 Pro:40;12 Pro Max:70;13 / 13 Pro:75;13 Pro Max / 14 Plus / 15:85;14 Pro Max:110;15 Pro / 16 Plus:120;15 Pro Max:130;16 Pro:160;16 Pro Max:180;iPhone Air / 17 Pro:210;17 Pro Max:230",
+"Caméra d’origine":"12:25;13:30;12 Pro Max:35;13 Pro / 13 Pro Max:50;14 Pro / 14 Pro Max:35;15 Pro / 15 Pro Max:40;16 Pro / 16 Pro Max:50;17 Pro / 17 Pro Max:80",
+"Circuit de charge d’origine":"11 / XR:10;12 / 12 Pro:20;11 Pro / 11 Pro Max:30;12 Pro Max / 13:30;13 Pro / 13 Pro Max:35;14 Pro / 14 Pro Max:35;15 Pro / 15 Pro Max:40;16 / 16 Plus:40;16 Pro / 16 Pro Max:50;17 Pro / 17 Pro Max:80",
+"Vitres arrière":"XR / 11:15;11 Pro:20;11 Pro Max / 12 / 12 Pro / 12 Pro Max:25;13 / 13 Pro / 13 Pro Max:30;14 Pro / 14 Pro Max:35;15 Pro / 15 Pro Max / 16:40;16 Plus / 16 Pro:45;16 Pro Max:60"
+};
+const zone = document.getElementById("tarifs");
+for (const titre in prix) {
+  const lignes = prix[titre].split(";").map(l => {
+    const [modele, p] = l.split(":");
+    return `<div class="ligne"><span>${modele}</span><b>${p} 000 F</b></div>`;
+  }).join("");
+  zone.innerHTML += `<section><h2>${titre}</h2>${lignes}</section>`;
+}
+const vue = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add("visible");
+}));
+document.querySelectorAll("section").forEach(s => vue.observe(s));
+</script>
+</body>
+</html>
